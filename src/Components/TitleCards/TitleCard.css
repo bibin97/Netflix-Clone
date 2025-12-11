@@ -22,52 +22,186 @@
 }
 .card-list .card{
     position: relative;
+    transition: transform 0.3s ease;
 }
-.card-list .card p{
-    position: absolute;
-    bottom: 10px;
-    right: 10px;
-    color: #fff;
-    text-decoration: none;
-   
 
+.card-list .card:hover {
+    transform: scale(1.1);
+    z-index: 10;
+}
+
+.card-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: linear-gradient(to bottom, transparent 0%, rgba(0,0,0,0.9) 100%);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 0;
+    opacity: 0;
+    transition: opacity 0.2s ease;
+}
+
+.card:hover .card-overlay {
+    opacity: 1;
+}
+
+.card-title {
+    color: #fff;
+    font-size: 14px;
+    font-weight: 600;
+    padding: 8px 12px 0 12px;
+    text-shadow: 2px 2px 4px rgba(0,0,0,0.8);
+    line-height: 1.2;
 }
 
 .card-actions{
-    position: absolute;
-    left: 10px;
-    bottom: 10px;
     display: flex;
-    gap: 8px;
+    gap: 6px;
+    padding: 8px 12px 12px 12px;
+    align-items: center;
 }
 .card-actions button{
     width: 32px;
     height: 32px;
     border-radius: 50%;
-    border: none;
+    border: 2px solid rgba(255,255,255,0.3);
     background: rgba(0,0,0,0.6);
     color: #fff;
     cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 12px;
+    transition: all 0.2s ease;
 }
+
 .card-actions button:hover{
-    background: rgba(0,0,0,0.8);
+    background: #fff;
+    color: #000;
+    border-color: #fff;
+    transform: scale(1.1);
+}
+
+.card-actions button.added {
+    background: #fff;
+    color: #000;
+    border-color: #fff;
+}
+
+.card-actions button.liked {
+    background: #fff;
+    color: #000;
+    border-color: #fff;
+}
+
+.card-actions .icon {
+    width: 16px;
+    height: 16px;
+}
+
+.card-actions .more {
+    margin-left: auto;
+}
+
+.progress {
+    color: #46d369;
+    font-size: 11px;
+    font-weight: 600;
+    margin-left: 8px;
 }
 
 .card-menu{
     position: absolute;
-    left: 10px;
-    bottom: 50px;
+    left: 12px;
+    bottom: 60px;
     background: rgba(20,20,20,0.95);
-    padding: 10px 0;
-    border-radius: 6px;
-    min-width: 180px;
-    box-shadow: 0 8px 24px rgba(0,0,0,0.4);
+    padding: 6px 0;
+    border-radius: 4px;
+    min-width: 160px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.8);
+    z-index: 20;
 }
 .card-menu .menu-item{
-    padding: 8px 14px;
+    padding: 8px 12px;
     color: #fff;
     white-space: nowrap;
+    cursor: pointer;
+    font-size: 13px;
+    transition: background 0.2s ease;
 }
 .card-menu .menu-item:hover{
-    background: rgba(255,255,255,0.08);
+    background: rgba(255,255,255,0.1);
+}
+
+/* Rating Modal Styles */
+.rating-modal-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(0, 0, 0, 0.8);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 1000;
+}
+
+.rating-modal {
+    background: #141414;
+    padding: 30px;
+    border-radius: 8px;
+    text-align: center;
+    min-width: 300px;
+    border: 1px solid #333;
+}
+
+.rating-modal h3 {
+    color: #fff;
+    margin-bottom: 20px;
+    font-size: 18px;
+}
+
+.rating-stars {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    margin-bottom: 20px;
+}
+
+.star-button {
+    background: none;
+    border: none;
+    font-size: 24px;
+    cursor: pointer;
+    transition: transform 0.2s ease;
+    padding: 5px;
+}
+
+.star-button:hover {
+    transform: scale(1.2);
+}
+
+.rating-actions {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+}
+
+.cancel-btn {
+    background: #333;
+    color: #fff;
+    border: none;
+    padding: 8px 16px;
+    border-radius: 4px;
+    cursor: pointer;
+    transition: background 0.2s ease;
+}
+
+.cancel-btn:hover {
+    background: #555;
 }
