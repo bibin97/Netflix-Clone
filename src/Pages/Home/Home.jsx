@@ -7,6 +7,7 @@ import info_icon from '../../assets/info_icon.png'
 import TitleCard from '../../Components/TitleCards/TitleCard'
 import Footer from '../../Components/Footer/Footer'
 import { useNavigate } from 'react-router-dom'
+import { Play, Info } from 'lucide-react'
 
 
 
@@ -48,37 +49,40 @@ const Home = () => {
           alt="hero_banner"
           className='banner-img'
         />
-        <div className="hero-caption">
-          {/* Using text title if no image title available, or keeping static title for aesthetic if preferred. 
-              Real Netflix uses image titles (logos), but we don't have those easily from standard TMDB API without extra calls.
-              We will use the text title for now to be dynamic. 
-          */}
-          {heroData.title ? <h1 className="hero-title-text" style={{ fontSize: '50px', marginBottom: '20px', fontWeight: 'bold' }}>{heroData.title}</h1> : <img src={hero_title} alt="hero_title" className='caption-img' />}
+        <div className="hero-gradient-overlay"></div>
 
-          <p>{heroData.overview ? (heroData.overview.length > 150 ? heroData.overview.slice(0, 150) + "..." : heroData.overview) : "Discovering his ties to a secret ancient order, a young man living in modern Istanbul embark on a quest to save the city from an imortal enyme."}</p>
+        <div className="hero-caption">
+          {heroData.title ? <h1 className="hero-title">{heroData.title}</h1> : <img src={hero_title} alt="hero_title" className='caption-img' />}
+
+          <p className="hero-description">{heroData.overview ? (heroData.overview.length > 150 ? heroData.overview.slice(0, 150) + "..." : heroData.overview) : "Experience the ultimate collection of blockbuster movies and exclusive AURA Originals. Immerse yourself in stories that matter, curated just for you."}</p>
+
           <div className="hero-btns">
-            <button className='btn' onClick={() => heroData.id && navigate(`/player/${heroData.id}`)}>
-              <img src={play_icon} alt="play_icon" />Play
+            <button className='btn btn-play' onClick={() => heroData.id && navigate(`/player/${heroData.id}`)}>
+              <Play className="btn-icon" fill="currentColor" /> Play Now
             </button>
-            <button className='btn dark-btn'>
-              <img src={info_icon} alt="info_icon" /> More Info
+            <button className='btn btn-info' onClick={() => heroData.id && navigate(`/details/${heroData.id}`)}>
+              <Info className="btn-icon" /> More Info
             </button>
           </div>
         </div>
       </div>
       <div className="more-cards">
-        < TitleCard title={"Popular on Netflix"} />
+        < TitleCard title={"Trending Now on AURA"} />
         <div id="movies-section">
-          < TitleCard title={'Blockbuster Movies'} category={"top_rated"} mediaType="movie" />
+          < TitleCard title={'Cinematic Masterpieces'} category={"top_rated"} mediaType="movie" />
         </div>
-        < TitleCard title={'Only on Netflix'} category={"popular"} mediaType="movie" />
+        <div id="originals-section">
+          < TitleCard title={'AURA Originals & Exclusives'} category={"popular"} mediaType="movie" />
+        </div>
         <div id="tv-section">
-          < TitleCard title={'TV Shows'} category={"popular"} mediaType="tv" />
+          < TitleCard title={'Binge-Worthy Series'} category={"popular"} mediaType="tv" />
         </div>
         <div id="new-section">
-          < TitleCard title={'Upcoming'} category={"upcoming"} mediaType="movie" />
+          < TitleCard title={'Premieres & Coming Soon'} category={"upcoming"} mediaType="movie" />
         </div>
-        < TitleCard title={'Top Picks For You'} category={"now_playing"} mediaType="movie" />
+        < TitleCard title={'Top Picks This Week'} category={"now_playing"} mediaType="movie" />
+        < TitleCard title={'Because You Watched Inception'} category={"top_rated"} mediaType="movie" />
+        < TitleCard title={'Curated Specifically For You'} category={"now_playing"} mediaType="movie" />
       </div>
       <Footer />
     </div>

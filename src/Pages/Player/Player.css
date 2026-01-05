@@ -1,23 +1,80 @@
-.player{
+.player {
     height: 100vh;
+    width: 100vw;
     display: flex;
     flex-direction: column;
     justify-content: center;
     align-items: center;
+    background: #000;
+    position: fixed;
+    /* Ensure it floats above everything */
+    top: 0;
+    left: 0;
+    z-index: 9999;
+    /* Highest priority */
+    animation: fadeIn 0.8s ease-in-out;
 }
-.player img{
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+    }
+
+    to {
+        opacity: 1;
+    }
+}
+
+.back-btn {
     position: absolute;
-    top: 20px;
-    left: 20px;
-    width: 50px;
+    top: 30px;
+    left: 30px;
     cursor: pointer;
+    background: transparent;
+    /* Minimal approach */
+    width: 45px;
+    height: 45px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.3s ease;
+    z-index: 1000;
+    opacity: 0.7;
+    /* blend in */
 }
-.player iframe{
-    border-radius: 10px;
+
+.back-btn:hover {
+    background: rgba(255, 255, 255, 0.1);
+    transform: scale(1.1);
+    opacity: 1;
 }
-.player_info{
+
+.player iframe {
+    width: 100%;
+    height: 100%;
+    border: none;
+    pointer-events: auto;
+    /* Let usage of controls if needed */
+}
+
+.player_info {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    padding: 30px 40px;
+    background: linear-gradient(to top, rgba(0, 0, 0, 0.9), transparent);
     display: flex;
     justify-content: space-between;
-    align-items: center;
-    width: 90%;
+    align-items: flex-end;
+    color: #e5e5e5;
+    font-size: 16px;
+    font-weight: 500;
+    z-index: 50;
+    pointer-events: none;
+    opacity: 0.8;
 }
+
+/* Hide scrollbar globally when player is active if possible, 
+   but for now this ensures the player covers scrolling */

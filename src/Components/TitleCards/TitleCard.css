@@ -1,48 +1,107 @@
-.title-cards{
+.title-cards {
     margin-top: 50px;
     margin-bottom: 30px;
-}
-.title-cards h2{
-
-    margin-bottom: 8px;
-}
-.card-list{
-    display: flex;
-    overflow-x: scroll;
-    padding-bottom: 10px;
-    gap: 10px;
-}
-.card-list::-webkit-scrollbar{
-    display: none;
-}
-.card-list img{
-    width: 240px;
-    border-radius: 4px;
-    cursor: pointer;
-}
-.card-list .card{
     position: relative;
-    transition: transform 0.3s ease;
-}
-
-.card-list .card:hover {
-    transform: scale(1.1);
     z-index: 10;
 }
 
+@keyframes auraReveal {
+    0% {
+        opacity: 0;
+        transform: scale(0.95);
+        filter: blur(4px);
+    }
+
+    100% {
+        opacity: 1;
+        transform: scale(1);
+        filter: blur(0);
+    }
+}
+
+.brand-animation {
+    animation: auraReveal 0.8s cubic-bezier(0.2, 0.8, 0.2, 1) forwards;
+}
+
+.title-cards h2 {
+    font-family: var(--font-main);
+    font-size: 1.4rem;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+    color: #e5e5e5;
+    margin-bottom: 0.8rem;
+    padding-left: 15px;
+    border-left: 4px solid var(--accent-gold);
+    /* Accent line requested by user */
+    text-transform: uppercase;
+    display: flex;
+    align-items: center;
+    opacity: 0.9;
+}
+
+.card-list {
+    display: flex;
+    overflow-x: scroll;
+    padding: 30px 20px;
+    /* More padding for hover transform space */
+    gap: 12px;
+    scroll-behavior: smooth;
+}
+
+.card-list::-webkit-scrollbar {
+    display: none;
+}
+
+.card {
+    position: relative;
+    transition: transform 0.4s cubic-bezier(0.33, 1, 0.68, 1);
+    /* Netflix-like smooth curve */
+    border-radius: 4px;
+    /* Sharper initial aesthetic */
+    min-width: 240px;
+    background: var(--secondary-bg);
+    cursor: pointer;
+}
+
+.card img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 4px;
+    display: block;
+    transition: transform 0.4s ease;
+}
+
+.card:hover {
+    transform: scale(1.15);
+    /* Soft, cinematic expansion */
+    z-index: 99;
+    /* Higher focus */
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.75);
+    /* Deep shadow */
+    overflow: visible;
+}
+
+.card:hover img {
+    border-radius: 4px 4px 0 0;
+    filter: brightness(1.1);
+}
+
+/* Overlay Styling - Cinematic Fade */
 .card-overlay {
     position: absolute;
     top: 0;
     left: 0;
     right: 0;
     bottom: 0;
-    background: linear-gradient(to bottom, transparent 0%, rgba(0,0,0,0.9) 100%);
+    background: linear-gradient(to top, rgba(0, 0, 0, 0.95) 10%, rgba(0, 0, 0, 0.6) 50%, transparent 100%);
     display: flex;
     flex-direction: column;
-    justify-content: space-between;
-    padding: 0;
+    justify-content: flex-end;
+    padding: 12px 14px;
     opacity: 0;
-    transition: opacity 0.2s ease;
+    transition: opacity 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+    border-radius: 4px;
 }
 
 .card:hover .card-overlay {
@@ -51,90 +110,121 @@
 
 .card-title {
     color: #fff;
-    font-size: 14px;
-    font-weight: 600;
-    padding: 8px 12px 0 12px;
-    text-shadow: 2px 2px 4px rgba(0,0,0,0.8);
-    line-height: 1.2;
+    font-size: 13px;
+    font-weight: 700;
+    margin-bottom: 15px;
+    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.8);
+    line-height: 1.4;
+    letter-spacing: 0.3px;
 }
 
-.card-actions{
+.card-actions {
     display: flex;
-    gap: 6px;
-    padding: 8px 12px 12px 12px;
+    gap: 8px;
+    /* Breathable spacing */
     align-items: center;
+    margin-bottom: 6px;
 }
-.card-actions button{
+
+/* Action Buttons Refined */
+.card-actions button {
     width: 32px;
     height: 32px;
     border-radius: 50%;
-    border: 2px solid rgba(255,255,255,0.3);
-    background: rgba(0,0,0,0.6);
+    border: 1px solid rgba(255, 255, 255, 0.5);
+    /* Lighter border */
+    background: rgba(42, 42, 42, 0.6);
     color: #fff;
     cursor: pointer;
     display: flex;
     align-items: center;
     justify-content: center;
-    font-size: 12px;
     transition: all 0.2s ease;
+    backdrop-filter: blur(4px);
 }
 
-.card-actions button:hover{
+/* Play Button - Primary Action */
+.card-actions button.play {
     background: #fff;
     color: #000;
     border-color: #fff;
+}
+
+.card-actions button.play:hover {
+    transform: scale(1.1);
+    background: var(--accent-gold);
+    border-color: var(--accent-gold);
+}
+
+/* Secondary Actions */
+.card-actions button:not(.play):hover {
+    border-color: #fff;
+    background: rgba(255, 255, 255, 0.2);
     transform: scale(1.1);
 }
 
-.card-actions button.added {
-    background: #fff;
-    color: #000;
-    border-color: #fff;
-}
-
+.card-actions button.added,
 .card-actions button.liked {
-    background: #fff;
-    color: #000;
-    border-color: #fff;
+    color: var(--accent-gold);
+    border-color: var(--accent-gold);
 }
 
 .card-actions .icon {
+    width: 14px;
+    /* Smaller icons */
+    height: 14px;
+}
+
+.card-actions button.play .icon {
     width: 16px;
     height: 16px;
+    fill: currentColor;
 }
 
 .card-actions .more {
     margin-left: auto;
+    /* Push to right */
+    border-color: rgba(255, 255, 255, 0.5);
+    background: transparent;
 }
 
+/* Match Percentage - Secondary but visible */
 .progress {
     color: #46d369;
-    font-size: 11px;
-    font-weight: 600;
-    margin-left: 8px;
+    /* Netflix style green fit match */
+    font-size: 10px;
+    font-weight: 700;
+    margin-top: 4px;
+    letter-spacing: 0.5px;
 }
 
-.card-menu{
+/* Menu Popup */
+.card-menu {
     position: absolute;
-    left: 12px;
-    bottom: 60px;
-    background: rgba(20,20,20,0.95);
+    left: 15px;
+    bottom: 50px;
+    background: #181818;
     padding: 6px 0;
     border-radius: 4px;
-    min-width: 160px;
-    box-shadow: 0 4px 12px rgba(0,0,0,0.8);
-    z-index: 20;
+    min-width: 140px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.8);
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    z-index: 100;
 }
-.card-menu .menu-item{
+
+.card-menu .menu-item {
     padding: 8px 12px;
-    color: #fff;
-    white-space: nowrap;
+    color: #ccc;
+    font-size: 12px;
     cursor: pointer;
-    font-size: 13px;
-    transition: background 0.2s ease;
+    display: flex;
+    align-items: center;
 }
-.card-menu .menu-item:hover{
-    background: rgba(255,255,255,0.1);
+
+.card-menu .menu-item:hover {
+    background: rgba(255, 255, 255, 0.1);
+    color: #fff;
+    text-decoration: underline;
 }
 
 /* Rating Modal Styles */
@@ -144,42 +234,45 @@
     left: 0;
     right: 0;
     bottom: 0;
-    background: rgba(0, 0, 0, 0.8);
+    background: rgba(0, 0, 0, 0.85);
     display: flex;
     align-items: center;
     justify-content: center;
-    z-index: 1000;
+    z-index: 2000;
+    backdrop-filter: blur(5px);
 }
 
 .rating-modal {
     background: #141414;
-    padding: 30px;
+    padding: 40px;
     border-radius: 8px;
     text-align: center;
-    min-width: 300px;
-    border: 1px solid #333;
+    min-width: 350px;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.6);
 }
 
 .rating-modal h3 {
     color: #fff;
-    margin-bottom: 20px;
-    font-size: 18px;
+    margin-bottom: 25px;
+    font-size: 20px;
+    font-weight: 600;
 }
 
 .rating-stars {
     display: flex;
     justify-content: center;
-    gap: 10px;
-    margin-bottom: 20px;
+    gap: 12px;
+    margin-bottom: 30px;
 }
 
 .star-button {
     background: none;
     border: none;
-    font-size: 24px;
+    font-size: 32px;
     cursor: pointer;
-    transition: transform 0.2s ease;
     padding: 5px;
+    filter: drop-shadow(0 0 5px rgba(255, 215, 0, 0.3));
 }
 
 .star-button:hover {
@@ -189,19 +282,21 @@
 .rating-actions {
     display: flex;
     justify-content: center;
-    gap: 10px;
 }
 
 .cancel-btn {
-    background: #333;
-    color: #fff;
-    border: none;
-    padding: 8px 16px;
+    background: transparent;
+    color: #aaa;
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    padding: 8px 25px;
     border-radius: 4px;
     cursor: pointer;
-    transition: background 0.2s ease;
+    font-weight: 500;
+    font-size: 13px;
+    transition: all 0.2s ease;
 }
 
 .cancel-btn:hover {
-    background: #555;
+    color: #fff;
+    border-color: #fff;
 }

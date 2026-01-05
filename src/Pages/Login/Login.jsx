@@ -1,23 +1,23 @@
 import React, { useState } from "react";
-import logo from "../../assets/logo.png";
 import "./Login.css";
 import { login, signupEmailOnly, signup } from "../../Firebase";
 import { useNavigate } from "react-router-dom";
+
 const Login = () => {
   const [signState, setSignState] = useState("signup"); // toggle state
   const [signupStep, setSignupStep] = useState("email"); // email -> step1 -> step2 -> step3
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const navigate = useNavigate();
-  
-  
+
+
 
   if (signState === "signup") {
     return (
       <div className="login">
         <div className="signup-header">
           <div className="header-left">
-            <img src={logo} alt="Netflix Logo" className="brand-logo" />
+            <h1 className="brand-logo login-brand">AURA</h1>
           </div>
           <div className="header-right">
             <button className="lang-btn">English ▾</button>
@@ -27,9 +27,9 @@ const Login = () => {
 
         {signupStep === "email" && (
           <div className="signup-hero">
-            <h1>Unlimited movies, TV shows and more</h1>
-            <p className="sub">Starts at ₹149. Cancel at any time.</p>
-            <p className="prompt">Ready to watch? Enter your email to create or restart your membership.</p>
+            <h1>Limitless Atmosphere.<br />Welcome to AURA.</h1>
+            <p className="sub">Cinematic perfection at your fingertips. Cancel anytime.</p>
+            <p className="prompt">Step into the spotlight. Enter your email to begin.</p>
             <form className="email-form" onSubmit={async (e) => { e.preventDefault(); await signupEmailOnly(email); setSignupStep("step1"); }}>
               <input type="email" placeholder="Email address" value={email} onChange={(e) => setEmail(e.target.value)} required />
               <button type="submit" className="get-started-btn">Get Started <span className="arrow">›</span></button>
@@ -44,7 +44,7 @@ const Login = () => {
         {signupStep === "step1" && (
           <div className="signup-hero">
             <h1>Finish setting up your account</h1>
-            <p className="prompt">We will send a sign‑up link to <b>{email}</b> so you can use Netflix without a password on any device.</p>
+            <p className="prompt">We will send a sign‑up link to <b>{email}</b> so you can use AURA without a password on any device.</p>
             <button className="get-started-btn" onClick={() => setSignupStep("step2")}>Send Link</button>
           </div>
         )}
@@ -76,7 +76,9 @@ const Login = () => {
 
   return (
     <div className="login">
-      <img src={logo} alt="Netflix Logo" className="login-logo" />
+      <div className="login-header-overlay">
+        <h1 className="brand-logo login-brand">AURA</h1>
+      </div>
 
       <div className="login-form">
         <h1>Sign In</h1>
@@ -97,16 +99,16 @@ const Login = () => {
               <label>Remember me</label>
             </div>
           </div>
-              <p className="signup-now">
-            New to Netflix?{" "}
+          <p className="signup-now">
+            New to AURA?{" "}
             <span onClick={() => setSignState("signup")} className="switch-link">
               Sign up now
             </span>
-              </p>
-            <p className="captcha-note">
+          </p>
+          <p className="captcha-note">
             This page is protected by Google reCAPTCHA to ensure you're not a bot.{" "}
             <a href="#">Learn more.</a>
-            </p>
+          </p>
         </form>
       </div>
     </div>

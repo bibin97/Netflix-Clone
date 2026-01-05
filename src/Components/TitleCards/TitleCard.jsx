@@ -2,7 +2,7 @@ import React, { useRef, useState, useEffect } from "react";
 import "./TitleCard.css";
 
 import { useNavigate } from "react-router-dom";
-import { Play, Plus, ThumbsUp, ChevronDown, Check, Heart } from "lucide-react";
+import { Play, Plus, ThumbsUp, ChevronDown, Check, Heart, Info, ThumbsDown, Share2, Download } from "lucide-react";
 
 import { useMyList } from "../../contexts/MyListContext";
 
@@ -112,7 +112,7 @@ const TitleCard = ({ title, category, mediaType = "movie" }) => {
 
   return (
     <div className="title-cards">
-      <h2>{title ? title : 'Popular on Netflix'}</h2>
+      <h2>{title ? title : 'Popular on AURA'}</h2>
       <div className="card-list" ref={CardsRef}>
         {apiData.map((card, index) => {
           const titleText = card.title || card.name;
@@ -165,19 +165,25 @@ const TitleCard = ({ title, category, mediaType = "movie" }) => {
 
                   {isDropdownOpen && (
                     <div className="card-menu">
-                      <div className="menu-item" onClick={() => { handleRateMovie(card); handleDropdownClose(index); }}>Rate this movie</div>
-                      <div className="menu-item" onClick={() => { handleDownload(card); handleDropdownClose(index); }}>Download</div>
+
+                      <div className="menu-item" onClick={() => { navigate(`/details/${card.id}`); handleDropdownClose(index); }}>
+                        <Info size={14} style={{ marginRight: '8px' }} /> More Info
+                      </div>
                       <div className="menu-item" onClick={() => {
                         const shareUrl = window.location.origin + `/player/${card.id}`;
                         if (navigator.share) {
                           navigator.share({ title: titleText, url: shareUrl });
                         } else {
                           navigator.clipboard.writeText(shareUrl);
-                          alert('Link copied');
+                          alert('Link copied to clipboard');
                         }
                         handleDropdownClose(index);
-                      }}>Share</div>
-                      <div className="menu-item" onClick={() => { navigate(`/player/${card.id}`); handleDropdownClose(index); }}>More info</div>
+                      }}>
+                        <Share2 size={14} style={{ marginRight: '8px' }} /> Share
+                      </div>
+                      <div className="menu-item" onClick={() => { handleDownload(card); handleDropdownClose(index); }}>
+                        <Download size={14} style={{ marginRight: '8px' }} /> Download
+                      </div>
                     </div>
                   )}
                 </div>

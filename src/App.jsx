@@ -5,6 +5,7 @@ import Login from './Pages/Login/Login'
 import Player from './Pages/Player/Player'
 import MyList from './Pages/MyList/MyList'
 import Search from './Pages/Search/Search'
+import TitleDetails from './Pages/TitleDetails/TitleDetails'
 
 const App = () => {
   return (
@@ -13,6 +14,7 @@ const App = () => {
         <Route path='/' element={< Home />} />
         <Route path='login' element={< Login />} />
         <Route path='player/:id' element={< Player />} />
+        <Route path='details/:id' element={< TitleDetails />} />
         <Route path='mylist' element={< MyList />} />
         <Route path='search' element={< Search />} />
       </Routes>

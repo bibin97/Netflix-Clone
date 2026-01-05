@@ -1,63 +1,86 @@
 .search-page {
-    background: #141414;
+    background: var(--primary-bg);
     min-height: 100vh;
-    color: white;
+    color: var(--text-primary);
 }
 
 .search-content {
-    padding: 100px 4% 50px 4%;
+    padding: 100px 6% 50px;
 }
 
 .search-content h1 {
-    margin-bottom: 20px;
-    font-size: 20px;
-    font-weight: 500;
-    color: #808080;
+    margin-bottom: 25px;
+    font-size: 22px;
+    font-weight: 600;
+    color: var(--text-secondary);
 }
 
 .search-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
-    gap: 10px;
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    gap: 20px;
     row-gap: 40px;
 }
 
 .search-grid .card {
     cursor: pointer;
-    transition: transform 0.3s ease;
-    border-radius: 4px;
+    transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+    border-radius: 8px;
     overflow: hidden;
+    position: relative;
+    background: var(--secondary-bg);
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.3);
 }
 
 .search-grid .card:hover {
-    transform: scale(1.05);
+    transform: scale(1.05) translateY(-5px);
     z-index: 10;
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.5);
 }
 
 .search-grid .card img {
     width: 100%;
-    height: auto;
+    height: 100%;
     object-fit: cover;
-    border-radius: 4px;
+    border-radius: 8px;
+    transition: transform 0.3s ease;
+}
+
+.search-grid .card:hover img {
+    transform: scale(1.05);
 }
 
 .search-grid .card-info {
-    padding-top: 10px;
+    padding: 12px;
+    background: rgba(0, 0, 0, 0.5);
+    position: absolute;
+    bottom: 0;
+    width: 100%;
+    backdrop-filter: blur(5px);
+    transform: translateY(100%);
+    transition: transform 0.3s ease;
+}
+
+.search-grid .card:hover .card-info {
+    transform: translateY(0);
 }
 
 .search-grid .card-info p {
     text-align: center;
     font-size: 14px;
-    color: #ccc;
+    color: var(--text-primary);
+    font-weight: 500;
 }
 
 .no-results {
     margin-top: 50px;
+    color: var(--text-secondary);
 }
 
 .no-results ul {
-    margin-top: 10px;
+    margin-top: 15px;
     margin-left: 20px;
     list-style-type: disc;
-    color: #ccc;
+    color: var(--text-secondary);
+    line-height: 1.6;
 }

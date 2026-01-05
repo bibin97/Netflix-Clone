@@ -58,9 +58,18 @@ const Navbar = () => {
   };
 
   return (
-    <div className='navbar'>
+    <div className='navbar' ref={navref}>
       <div className="navbar-left">
-        <img src={logo} alt="logo" />
+        <img
+          src="/aura-brand.svg"
+          alt="AURA"
+          className="brand-logo brand-animation"
+          onClick={() => navigate('/')}
+          style={{ height: '45px', cursor: 'pointer' }}
+        />
+      </div>
+
+      <div className="navbar-center">
         <ul>
           <li onClick={() => { navigate('/'); window.scrollTo({ top: 0, behavior: 'smooth' }); }}>Home</li>
           <li onClick={() => {
@@ -90,12 +99,13 @@ const Navbar = () => {
           <li onClick={() => navigate('/mylist')}>My List</li>
         </ul>
       </div>
+
       <div className="navbar-right">
         <div className="search-container">
-          <Search className="search-icon" size={20} />
+          <Search className="search-icon" size={18} />
           <input
             type="text"
-            placeholder="Search titles, people, genres"
+            placeholder="Search..."
             className="search-input"
             onKeyDown={(e) => {
               if (e.key === 'Enter' && e.target.value.trim()) {
@@ -133,16 +143,17 @@ const Navbar = () => {
               </div>
               <div className="dropdown-separator"></div>
               <div className="dropdown-item" onClick={handleSignOutClick}>
-                Sign out of Netflix
+                Sign out
               </div>
             </div>
           )}
         </div>
       </div>
     </div>
-
-
   )
+
+
+
 }
 
 export default Navbar;
